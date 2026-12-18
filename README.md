@@ -26,6 +26,21 @@ python3 stx_decode.py S3jobs/*.Log S3jobs/*.tem
 Les fichiers produits sont écrits à côté des fichiers d'origine. Le script affiche aussi un résumé
 de chaque tâche : dates, note saisie, largeur d'outil, surface travaillée estimée, lignes A=B.
 
+### Lignes de référence seules
+
+`stx_lignes.py` n'exporte que les lignes A=B (droites en bleu, contours en jaune) dans un KML :
+
+```bash
+# un fichier NOM_lignes.kml par tâche
+python3 stx_lignes.py S3jobs/*.Log
+
+# toutes les tâches dans un seul KML, avec un dossier par tâche
+python3 stx_lignes.py -o lignes.kml S3jobs/*.Log S3jobs/*.tem
+```
+
+Si le `.Log` et le `.tem` d'une même tâche sont donnés, la tâche n'est prise qu'une fois.
+`stx_lignes.py` a besoin de `stx_decode.py` dans le même dossier.
+
 ## Le format AS4.01
 
 ### Structure générale

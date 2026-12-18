@@ -1,0 +1,11 @@
+# Données de tâches (positions GPS des parcelles) : ne pas publier
+*.Log
+*.log
+*.tem
+*.kml
+*.geojson
+*.csv
+S3jobs/
+
+__pycache__/
+*.pyc

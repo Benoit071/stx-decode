@@ -18,7 +18,8 @@ Types décodés :
   62  ligne A=B contour : points, le premier porte le nom
   39  événement outil : octet 5 = masque des sections allumées (0 = tout coupé)
   38  sections de l'outil : nombre, largeur de chacune
- 202  notes de la tâche : dates, texte libre
+ 202  notes de la tâche : dates (9, 24), puis champs texte de 25 octets : parcelle (64),
+      opération (139), culture (164) ; les champs 39, 89, 114, 189 sont vides dans nos fichiers
  201  réglages (non décodés en détail)
 Horodatage (5 octets, little-endian) : mois(4 bits), année(7 bits, depuis 1993, en deux morceaux),
    jour(5) heure(5) minute(6) seconde(6) centièmes(7), heure GPS (UTC).
@@ -110,8 +111,8 @@ def decode(path):
         elif t == 39:
             out["events"].append("ON" if r[5] else "OFF")
         elif t == 202:
-            texts = [cstr(r[o:o + 40]) for o in (9, 24, 64)]
-            out["notes"] = dict(creation=texts[0], modification=texts[1], note=texts[2])
+            out["notes"] = dict(creation=cstr(r[9:24]), modification=cstr(r[24:39]),
+                                note=cstr(r[64:89]), operation=cstr(r[139:164]), culture=cstr(r[164:189]))
         elif t == 38:   # sections : nombre à l'octet 6, largeurs (float) tous les 12 octets à partir de 7
             n = r[6]
             w = sum(struct.unpack_from("<f", r, 7 + 12 * k)[0] for k in range(n))
